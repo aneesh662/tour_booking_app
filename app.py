@@ -43,7 +43,7 @@ def init_db():
     )
     """)
 
-    # ORDERS (REVENUE)
+    # ORDERS
     cur.execute("""
     CREATE TABLE IF NOT EXISTS orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -254,9 +254,14 @@ def orders():
 
     con = get_db()
     orders = con.execute("""
-    SELECT o.id, p.title, p.image,
-           o.customer_name, o.persons,
-           o.trip_date, o.total
+    SELECT o.id,
+           p.title,
+           p.image,
+           o.customer_name,
+           o.phone,
+           o.persons,
+           o.trip_date,
+           o.total
     FROM orders o
     JOIN packages p ON o.package_id = p.id
     ORDER BY o.id DESC
@@ -354,9 +359,5 @@ def reports():
     return render_template("reports.html", data=data)
 
 # ================= RUN =================
-'''if __name__ == "__main__":
-    app.run(debug=True)'''
-
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
-

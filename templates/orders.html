@@ -3,21 +3,19 @@
 
 <h4 class="fw-bold mb-3">Orders</h4>
 
-<a href="/reports" class="btn btn-info mb-3">📊 View Reports</a>
-
 <table class="table table-bordered table-striped align-middle">
     <thead class="table-dark">
         <tr>
             <th>Image</th>
             <th>Package</th>
             <th>Customer</th>
+            <th>Phone</th>
             <th>Persons</th>
             <th>Trip Date</th>
             <th>Total (AED)</th>
-            <th style="width:150px;">Action</th>
+            <th>Action</th>
         </tr>
     </thead>
-
     <tbody>
     {% for o in orders %}
         <tr>
@@ -27,21 +25,19 @@
             </td>
             <td>{{ o['title'] }}</td>
             <td>{{ o['customer_name'] }}</td>
+            <td>{{ o['phone'] }}</td>
             <td>{{ o['persons'] }}</td>
             <td>{{ o['trip_date'] }}</td>
             <td><strong>{{ o['total'] }}</strong></td>
             <td>
-                <!-- EDIT -->
                 <a href="{{ url_for('edit_order', id=o['id']) }}"
-                   class="btn btn-sm btn-warning mb-1 w-100">
-                   ✏️ Edit
+                   class="btn btn-sm btn-warning w-100 mb-1">
+                    ✏️ Edit
                 </a>
-
-                <!-- DELETE -->
                 <a href="{{ url_for('delete_order', id=o['id']) }}"
                    class="btn btn-sm btn-danger w-100"
                    onclick="return confirm('Delete this order?')">
-                   🗑 Delete
+                    🗑 Delete
                 </a>
             </td>
         </tr>

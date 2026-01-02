@@ -1,39 +1,48 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<div class="row justify-content-center">
-<div class="col-md-6">
-<div class="card shadow">
-<div class="card-body">
+<h4 class="fw-bold mb-3">Book Tour Package</h4>
 
-<h4>{{ pkg[1] }}</h4>
-<p>{{ pkg[2] }}</p>
-<p><strong>AED {{ pkg[3] }} / Person</strong></p>
+<div class="card shadow" style="max-width:500px;">
+    <div class="card-body">
 
-<form method="post">
-    <input name="name" class="form-control mb-2" placeholder="Name" required>
-    <input name="phone" class="form-control mb-2" placeholder="Phone" required>
+        <h5 class="mb-3">{{ pkg['title'] }}</h5>
+        <p class="text-muted">Price: AED {{ pkg['price'] }} / Person</p>
 
-    <label>Persons</label>
-    <input type="number" id="persons" name="persons" min="1" value="1"
-           class="form-control mb-2" oninput="calcTotal()">
+        <form method="post">
 
-    <label>Trip Date</label>
-    <input type="date" name="trip_date" class="form-control mb-2" required>
+            <label class="form-label">Your Name</label>
+            <input type="text" name="name" class="form-control mb-3" required>
 
-    <h5>Total: AED <span id="total">{{ pkg[3] }}</span></h5>
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phone" class="form-control mb-3" required>
 
-    <button class="btn btn-primary w-100 mt-2">Confirm Booking</button>
-</form>
+            <label class="form-label">Number of Persons</label>
+            <input type="number"
+                   name="persons"
+                   id="persons"
+                   min="1"
+                   value="1"
+                   class="form-control mb-3"
+                   oninput="calculateTotal()"
+                   required>
 
-</div>
-</div>
-</div>
+            <label class="form-label">Trip Date</label>
+            <input type="date" name="trip_date" class="form-control mb-3" required>
+
+            <h5>Total Amount: AED <span id="total">{{ pkg['price'] }}</span></h5>
+
+            <button class="btn btn-primary w-100 mt-3">
+                Confirm Booking
+            </button>
+        </form>
+
+    </div>
 </div>
 
 <script>
-function calcTotal(){
-    let price = {{ pkg[3] }};
+function calculateTotal() {
+    let price = {{ pkg['price'] }};
     let persons = document.getElementById("persons").value;
     document.getElementById("total").innerText = price * persons;
 }
