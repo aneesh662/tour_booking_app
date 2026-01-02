@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="fw-bold mb-3">Add Tour Package</h4>
+
+<form method="post" enctype="multipart/form-data" class="w-50">
+    <input type="text" name="title" class="form-control mb-2" placeholder="Package Title" required>
+
+    <textarea name="desc" class="form-control mb-2" placeholder="Description" required></textarea>
+
+    <input type="number" step="0.01" name="price" class="form-control mb-2" placeholder="Price per person" required>
+
+    <input type="file" name="image" class="form-control mb-3" accept="image/*" required>
+
+    <button class="btn btn-success">Save Package</button>
+</form>
+
+{% endblock %}

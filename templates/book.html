@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-6">
+<div class="card shadow">
+<div class="card-body">
+
+<h4>{{ pkg[1] }}</h4>
+<p>{{ pkg[2] }}</p>
+<p><strong>AED {{ pkg[3] }} / Person</strong></p>
+
+<form method="post">
+    <input name="name" class="form-control mb-2" placeholder="Name" required>
+    <input name="phone" class="form-control mb-2" placeholder="Phone" required>
+
+    <label>Persons</label>
+    <input type="number" id="persons" name="persons" min="1" value="1"
+           class="form-control mb-2" oninput="calcTotal()">
+
+    <label>Trip Date</label>
+    <input type="date" name="trip_date" class="form-control mb-2" required>
+
+    <h5>Total: AED <span id="total">{{ pkg[3] }}</span></h5>
+
+    <button class="btn btn-primary w-100 mt-2">Confirm Booking</button>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function calcTotal(){
+    let price = {{ pkg[3] }};
+    let persons = document.getElementById("persons").value;
+    document.getElementById("total").innerText = price * persons;
+}
+</script>
+
+{% endblock %}

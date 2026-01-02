@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="fw-bold mb-3">Tour Accounting Report</h4>
+
+<a href="/add_expense" class="btn btn-danger mb-3">Add Expense</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Package</th>
+            <th>Revenue</th>
+            <th>Expenses</th>
+            <th>Profit</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in data %}
+        <tr>
+            <td>{{ r['title'] }}</td>
+            <td>AED {{ r['revenue'] }}</td>
+            <td class="text-danger">AED {{ r['expenses'] }}</td>
+            <td class="{% if r['profit'] >= 0 %}text-success{% else %}text-danger{% endif %}">
+                AED {{ r['profit'] }}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

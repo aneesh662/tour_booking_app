@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="fw-bold mb-3">Edit Tour Package</h4>
+
+<div class="card shadow" style="max-width: 650px;">
+    <div class="card-body">
+
+        <!-- Current Image -->
+        <div class="mb-3 text-center">
+            <img src="{{ url_for('static', filename=pkg['image']) }}"
+                 style="height:180px;width:100%;object-fit:cover;border-radius:8px;">
+            <p class="text-muted mt-2">Current Package Image</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+
+            <!-- Title -->
+            <label class="form-label">Package Title</label>
+            <input type="text"
+                   name="title"
+                   value="{{ pkg['title'] }}"
+                   class="form-control mb-3"
+                   required>
+
+            <!-- Description -->
+            <label class="form-label">Description</label>
+            <textarea name="desc"
+                      class="form-control mb-3"
+                      rows="3"
+                      required>{{ pkg['description'] }}</textarea>
+
+            <!-- Price -->
+            <label class="form-label">Price (AED / Person)</label>
+            <input type="number"
+                   step="0.01"
+                   name="price"
+                   value="{{ pkg['price'] }}"
+                   class="form-control mb-3"
+                   required>
+
+            <!-- New Image -->
+            <label class="form-label">Change Image (optional)</label>
+            <input type="file"
+                   name="image"
+                   class="form-control mb-4"
+                   accept="image/*">
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Update Package
+                </button>
+
+                <a href="/dashboard" class="btn btn-secondary w-100">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
